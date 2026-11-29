@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f2ec" />
+    <meta name="description" content="เก็บลิงก์สิ่งที่อยากได้ไว้ในที่เดียว" />
+    <title>almost — things worth keeping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>try{const savedTheme=localStorage.getItem("almost-theme");const systemTheme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=savedTheme==="dark"?"dark":savedTheme==="light"?"light":systemTheme;}catch{document.documentElement.dataset.theme="light"}</script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="เมนูหลัก">
+        <a class="brand" href="#" aria-label="almost home">
+          <span class="brand-mark" aria-hidden="true">a</span>
+          <span>almost<span class="brand-period">.</span></span>
+        </a>
+
+        <button class="add-button" id="open-add" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>เก็บลิงก์ใหม่</span>
+          <span class="shortcut">⌘ K</span>
+        </button>
+
+        <nav class="nav-group" aria-label="คลังของฉัน">
+          <p class="nav-caption">คลังของฉัน</p>
+          <button class="nav-link active" data-filter="all" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5" /></svg>
+            <span>ทั้งหมด</span><span class="nav-count" id="all-count">06</span>
+          </button>
+          <button class="nav-link" data-filter="saved" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-3.8-6 3.8v-14a1 1 0 0 1 1-1Z" /></svg>
+            <span>เก็บไว้ก่อน</span><span class="nav-count" id="saved-count">04</span>
+          </button>
+          <button class="nav-link" data-filter="got" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+            <span>ได้มาแล้ว</span><span class="nav-count" id="got-count">02</span>
+          </button>
+          <button class="nav-link" data-filter="favorites" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4.1 4 1 5.7-5-2.7-5 2.7 1-5.7-4.1-4 5.6-.8 2.5-5.1Z" /></svg>
+            <span>รายการโปรด</span><span class="nav-count" id="favorite-count">00</span>
+          </button>
+        </nav>
+
+        <nav class="nav-group collection-nav" aria-label="คอลเลกชัน">
+          <div class="nav-caption-row"><p class="nav-caption">คอลเลกชัน</p><button class="quiet-icon" id="new-collection" type="button" aria-label="เพิ่มคอลเลกชัน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button></div>
+          <div id="collection-links"></div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.4-2.8 7.6-7 9.2-4.2-1.6-7-4.8-7-9.2V6l7-2.5Z" /><path d="m9 12 2 2 4-4" /></svg></span><span>ข้อมูลอยู่ในเบราว์เซอร์นี้<br /><b>แชร์แล้วผู้รับเปิดอ่านได้</b></span></div>
+          <div class="profile-button storage-profile"><span class="avatar">a.</span><span class="profile-copy"><b>กู้คืนข้อมูล</b><small>นำเข้าไฟล์สำรอง JSON</small></span></div>
+        </div>
+      </aside>
+
+      <button class="mobile-add-button" id="mobile-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>เก็บลิงก์ที่อยากได้</span></button>
+
+      <main class="main-content">
+        <div class="shared-banner" id="shared-banner" hidden><span class="shared-banner-mark">a.</span><span><b>ลิสต์ที่แชร์มา</b><small>ดูได้อย่างเดียว</small></span><a href="./" class="back-to-app">สร้างลิสต์ของคุณ <span>↗</span></a></div>
+        <header class="topbar">
+          <div class="breadcrumbs"><span>คลังของฉัน</span><span class="crumb-slash">/</span><b id="breadcrumb-current">ทั้งหมด</b></div>
+          <div class="topbar-actions"><span class="saved-indicator"><span></span> บันทึกแล้ว</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="เปลี่ยนเป็นธีมมืด" aria-pressed="false" title="เปลี่ยนเป็นธีมมืด"><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" /></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg></button><button class="utility-button" id="export-data" type="button" title="ดาวน์โหลดข้อมูลสำรอง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg><span>สำรอง</span></button><button class="share-button" id="share-list" type="button" title="ผู้ที่ได้รับลิงก์สามารถเปิดอ่านรายการได้"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13.5v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" /></svg><span>แชร์ลิสต์</span></button></div>
+        </header>
+
+        <section class="page-intro">
+          <div class="intro-copy"><p class="eyebrow"><span class="eyebrow-line"></span> ลิสต์ส่วนตัว</p><h1>ลิสต์ของที่อยากได้<span class="period">.</span></h1><p class="intro-subtitle">บันทึกลิงก์ที่อยากกลับมาดู แล้วค่อยเลือกในวันที่ใช่</p></div>
+          <div class="intro-aside"><span class="total-number" id="total-number">06</span><span class="total-label">รายการที่บันทึก</span><span class="aside-divider"></span><span class="aside-note">เก็บไว้ในเบราว์เซอร์ของคุณ</span></div>
+        </section>
+
+        <section class="toolbar" aria-label="ค้นหาและจัดเรียง">
+          <div class="filter-tabs" role="tablist" aria-label="สถานะ"><button class="filter-tab selected" data-filter="all" role="tab" type="button">ทั้งหมด <span>06</span></button><button class="filter-tab" data-filter="saved" role="tab" type="button">เก็บไว้ก่อน <span>04</span></button><button class="filter-tab" data-filter="got" role="tab" type="button">ได้มาแล้ว <span>02</span></button><button class="filter-tab" data-filter="favorites" role="tab" type="button">รายการโปรด <span>00</span></button></div>
+          <div class="toolbar-right"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2" /></svg><input id="search" type="search" placeholder="ค้นหาของที่อยากได้" aria-label="ค้นหารายการ" /><kbd>/</kbd></label><div class="sort-select" id="sort-control">
+  <span class="sr-only" id="sort-label">เรียงตาม</span>
+  <button class="sort-trigger" id="sort-trigger" type="button" aria-labelledby="sort-label sort-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options"><span id="sort-value">เพิ่มล่าสุด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg></button>
+  <div class="sort-options" id="sort-options" role="listbox" aria-labelledby="sort-label" hidden><button class="sort-option" type="button" role="option" data-sort="recent" aria-selected="true">เพิ่มล่าสุด</button><button class="sort-option" type="button" role="option" data-sort="favorite" aria-selected="false">รายการโปรดก่อน</button><button class="sort-option" type="button" role="option" data-sort="az" aria-selected="false">ชื่อ A–Z</button></div>
+  <select id="sort" class="sort-native" aria-hidden="true" tabindex="-1"><option value="recent">เพิ่มล่าสุด</option><option value="favorite">รายการโปรดก่อน</option><option value="az">ชื่อ A–Z</option></select>
+</div></div>
+        </section>
+
+        <section class="items-section" aria-label="รายการสิ่งที่อยากได้"><div class="section-heading" id="section-heading"><div><h2 id="section-title">ทั้งหมด <span id="section-count">06</span></h2><p>ลิงก์จากเว็บที่คุณอยากกลับมาดูอีกครั้ง</p></div><button class="view-toggle" type="button" aria-label="มุมมองกริด"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button></div><div class="product-filters" id="product-filters" role="group" aria-label="กรองตามประเภทสินค้า"><button type="button" class="product-filter active" data-category="all" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>ทุกประเภท <span>00</span></button><button type="button" class="product-filter" data-category="apparel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 4 2 4-2 5 3-2.5 4-2.5-1.5V21H8V9.5L5.5 11 3 7l5-3Z" /></svg>เสื้อผ้า <span>00</span></button><button type="button" class="product-filter" data-category="footwear" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3.5 0 5.6-2 7-6l3 1 2 4 5 2c1 .4 1.5 1.2 1.5 2.2V20H3v-6Z"/><path d="M7 16h4m2-1h2"/></svg>รองเท้า <span>00</span></button><button type="button" class="product-filter" data-category="bags" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>กระเป๋า <span>00</span></button><button type="button" class="product-filter" data-category="accessories" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c1.6-5 5-8 9-8s7.4 3 9 8H3Z"/><path d="M3 14c4 0 6 2 9 2s5-2 9-2"/></svg>หมวกและแอ็กเซสซอรี <span>00</span></button><button type="button" class="product-filter" data-category="other" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>อื่น ๆ <span>00</span></button></div><div class="item-grid" id="item-grid"></div><div class="empty-state" id="empty-state" hidden><span class="empty-mark">a.</span><h3>ยังไม่มีลิงก์ในลิสต์นี้</h3><p>เจออะไรที่ชอบก็เก็บไว้ก่อน ค่อยตัดสินใจทีหลังได้</p><button class="text-action" id="empty-add" type="button">เพิ่มลิงก์แรก <span>↗</span></button></div></section>
+
+        <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="ดูรูปสินค้า" hidden><button class="lightbox-close" id="gallery-close" type="button" aria-label="ปิดรูป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><button class="lightbox-arrow lightbox-previous" id="gallery-previous" type="button" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><div class="lightbox-content"><div class="lightbox-image-frame" id="lightbox-image-frame"><img id="lightbox-image" alt="" /><span class="lightbox-placeholder" id="lightbox-placeholder" hidden></span></div><div class="lightbox-caption"><div><span id="lightbox-category"></span><h2 id="lightbox-title"></h2></div><span id="lightbox-counter"></span></div></div><button class="lightbox-arrow lightbox-next" id="gallery-next" type="button" aria-label="รูปถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+
+        <footer class="page-footer"><span>ข้อมูลของคุณเก็บอยู่ในเบราว์เซอร์นี้</span><span class="footer-mark">almost, yours</span></footer>
+      </main>
+    </div>
+
+    <dialog class="add-dialog" id="add-dialog"><form method="dialog" class="dialog-frame" id="add-form"><button class="dialog-close" id="close-dialog" type="button" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><p class="eyebrow"><span class="eyebrow-line"></span> บันทึกลิงก์ที่ชอบ</p><h2 id="item-dialog-title">เก็บสิ่งที่ชอบไว้</h2><p class="dialog-description">วางลิงก์จากเว็บ แล้วเราจะดึงชื่อ รายละเอียด และรูปให้</p><label class="field-label" for="url-input">ลิงก์เว็บไซต์</label><div class="url-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg><input id="url-input" type="url" placeholder="https://…" required autocomplete="url" /><button type="button" id="fetch-link">ดึงข้อมูล</button></div><p class="field-help" id="fetch-help">ส่งลิงก์ให้ Microlink อ่านชื่อ รายละเอียด และรูปสินค้า ไม่ดึงราคา</p><div class="metadata-preview" id="metadata-preview" hidden><span class="preview-kicker">ข้อมูลจากเว็บไซต์</span><strong id="preview-title"></strong><div class="metadata-preview-media" id="preview-media" hidden><img id="preview-image" alt="" /></div><p id="preview-description"></p><span class="preview-domain" id="preview-domain"></span></div><span class="field-label collection-label" id="collection-select-label">บันทึกไว้ใน</span><div class="custom-select" id="collection-picker"><button class="custom-select-trigger" id="collection-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="collection-select-label collection-select-value" aria-controls="collection-options"><span class="collection-dot" id="collection-select-dot"></span><span id="collection-select-value">พื้นที่ของเรา</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg></button><div class="custom-select-options" id="collection-options" role="listbox" aria-labelledby="collection-select-label" hidden></div><select id="collection-select" tabindex="-1" aria-hidden="true" hidden></select></div><label class="field-label note-label" for="note-input">โน้ตส่วนตัว <span>ไม่บังคับ</span></label><textarea id="note-input" class="note-input" maxlength="180" placeholder="อยากได้ชิ้นนี้เพราะอะไร"></textarea><div class="dialog-actions"><button class="cancel-button" id="cancel-add" type="button">ยกเลิก</button><button class="submit-button" id="save-link" type="submit" disabled>เพิ่มลงลิสต์ <span>↗</span></button></div><p class="dialog-footnote"><span class="small-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>ข้อมูลบันทึกในเบราว์เซอร์นี้</p></form></dialog>
+    <dialog class="collection-dialog" id="collection-dialog"><form method="dialog" class="dialog-frame" id="collection-form"><button class="dialog-close" id="close-collections" type="button" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button><p class="eyebrow"><span class="eyebrow-line"></span> จัดการคอลเลกชัน</p><h2 id="collection-dialog-title">คอลเลกชัน</h2><p class="dialog-description">จัดลิสต์ตามพื้นที่ ความสนใจ หรือช่วงเวลาของคุณ</p><label class="field-label" for="collection-name">ชื่อคอลเลกชัน</label><input class="collection-name-input" id="collection-name" maxlength="32" placeholder="เช่น มุมทำงานใหม่" required /><span class="field-label collection-label" id="collection-color-label">สีประจำคอลเลกชัน</span><div class="color-picker" id="collection-color-picker" role="group" aria-labelledby="collection-color-label"><button type="button" data-color="clay" aria-pressed="false"><span class="color-swatch swatch-clay"></span><span>ดินเผา</span></button><button type="button" data-color="olive" aria-pressed="false"><span class="color-swatch swatch-olive"></span><span>มะกอก</span></button><button type="button" data-color="blue" aria-pressed="false"><span class="color-swatch swatch-blue"></span><span>ฟ้าเทา</span></button><button type="button" data-color="plum" aria-pressed="false"><span class="color-swatch swatch-plum"></span><span>พลัม</span></button></div><select id="collection-color" tabindex="-1" aria-hidden="true" hidden><option value="clay">ดินเผา</option><option value="olive">มะกอก</option><option value="blue">ฟ้าเทา</option><option value="plum">พลัม</option></select><div class="dialog-actions collection-form-actions"><button class="cancel-button" id="cancel-collection" type="button">ปิด</button><button class="submit-button" id="save-collection" type="submit">สร้างคอลเลกชัน <span>↗</span></button></div><div class="existing-collections"><p>คอลเลกชันที่มีอยู่</p><div id="collection-manager-list"></div></div></form></dialog>
+    <input type="file" id="import-file" accept="application/json,.json" hidden />
+    <div class="collection-context-menu" id="collection-context-menu" role="menu" hidden><span class="context-menu-label" id="context-collection-name"></span><button type="button" id="context-edit-collection" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" /></svg><span>แก้ไขชื่อและสี</span></button><button type="button" id="context-delete-collection" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg><span>ลบคอลเลกชัน</span></button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
